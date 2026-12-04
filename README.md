@@ -57,7 +57,7 @@ Chi tiết trong thư mục `results/`; mã thực nghiệm trong `experiments/`
 |---|---|
 | TN2 – phân loại đuối nước trên 1.258 người của tập kiểm tra (474 đuối nước) | Gộp hai luồng: AUC 0,984, F1 0,919. Chỉ RGB: AUC 0,983, F1 0,915. Chỉ khung xương: AUC 0,971, F1 0,896 |
 | Khối phát hiện RF-DETR Medium (chưa tinh chỉnh) | Tìm thấy 92,1% người đang bơi nhưng chỉ 70,3% người đuối nước |
-| TN1 – báo động giả trên 72,4 phút video bơi bình thường | Cảnh báo từng khung hình: 236 lần/giờ. Cảnh báo theo thời gian: 106 lần/giờ |
+| TN1 – báo động giả trên 72,3 phút video bơi bình thường | Cảnh báo từng khung hình: 236 lần/giờ. Cảnh báo theo thời gian: 106 lần/giờ |
 | TN3 – thêm luật mất dấu | 206 lần/giờ: video YouTube cắt ghép làm người "biến mất" ở mỗi lần chuyển cảnh |
 
 Mức báo động giả còn rất xa mục tiêu ≤ 1 lần/giờ. Lý do là dữ liệu huấn luyện (bể trong nhà, camera cố định) khác xa video thử (quay cận cảnh, dưới nước). Cần tinh chỉnh trên camera thật của bể bơi trước khi dùng.
