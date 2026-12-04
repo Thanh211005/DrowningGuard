@@ -43,6 +43,22 @@ Kết quả gồm video có khung màu (xanh: bình thường, cam: nghi vấn, 
 
 Trên CPU, nên chọn `--detector nano` hoặc `small` và `--fps 2–3`. Có GPU thì dùng `medium`.
 
+## Bộ dữ liệu
+
+| Dữ liệu | Dùng để | Lấy ở đâu |
+|---|---|---|
+| SKPalu/drowning-detection-dataset (8.572 ảnh bể bơi trong nhà, 3 lớp: bơi, đạp nước, đuối nước) | Huấn luyện và kiểm tra bộ phân loại (TN2) | https://github.com/SKPalu/drowning-detection-dataset |
+| Danh sách 3.509 ảnh nhóm đã chọn từ bộ trên, kèm nhãn và tập train/test | Chạy lại đúng mẫu của báo cáo | `experiments/selected_images.json` (có sẵn trong kho) |
+| 11 video bơi ban đầu (73,1 phút) | Thực nghiệm TN0, đo báo động giả TN1, TN3 | Không đăng lại vì là video có bản quyền lấy từ Internet |
+
+**Không cần tải dữ liệu để dùng sản phẩm:** mô hình đã huấn luyện nằm sẵn ở `models/classifier.joblib`.
+
+**Muốn huấn luyện lại:**
+
+1. Tải bộ SKPalu: `git clone https://github.com/SKPalu/drowning-detection-dataset` (bộ dữ liệu khá nặng).
+2. Sửa các đường dẫn ở đầu mỗi file trong `experiments/` (đang ghi theo máy của nhóm, ví dụ `/home/claude/...`) cho đúng máy của bạn.
+3. Chạy lần lượt: `prep.py` (cắt và thu nhỏ ảnh đã chọn) → `extract_train.py` (trích đặc trưng RGB và khung xương) → các ô huấn luyện, đánh giá trong `results/notebook.ipynb`.
+
 ## Dữ liệu huấn luyện và giới hạn
 
 - Bộ phân loại được huấn luyện trên 5.357 người (1.987 đuối nước) cắt từ 3.509 ảnh của bộ dữ liệu công khai [SKPalu/drowning-detection-dataset](https://github.com/SKPalu/drowning-detection-dataset). Đuối nước trong bộ này là cảnh dàn dựng ở bể bơi trong nhà. Bộ dữ liệu không ghi giấy phép, nên chỉ dùng cho nghiên cứu.
